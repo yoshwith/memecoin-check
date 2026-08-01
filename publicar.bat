@@ -34,11 +34,7 @@ git push -u origin main
 
 echo.
 echo [4/4] Activando GitHub Pages (deploy desde main/root)...
-powershell -NoProfile -Command ^
-  "$t=(git credential fill 2>$null | Select-String '^password=').ToString().Replace('password=','');" ^
-  "if(!$t){Write-Host '  (no hay token guardado - activa Pages a mano en Settings>Pages)';exit 0};" ^
-  "$h=@{Authorization='Bearer '+$t;Accept='application/vnd.github+json';'User-Agent'='hermes'};" ^
-  "try{Invoke-RestMethod -Method Post -Uri 'https://api.github.com/repos/%GH_USER%/%REPO%/pages' -Headers $h -ContentType 'application/json' -Body '{\"source\":{\"branch\":\"main\",\"path\":\"/\"}}' | Out-Null;Write-Host '  Pages activado!'}catch{Write-Host ('  Pages: '+$_.Exception.Message)}"
+powershell -NoProfile -Command "$t=''; Get-Content $env:USERPROFILE\.git-credentials -ErrorAction SilentlyContinue | ForEach-Object { if($_ -match 'github.com' -and !$t){ $t=$_ -replace '^https://[^:]+:([^@]+)@.*$','$1' } }; if(!$t){Write-Host '  (sin token guardado - activa Pages a mano en Settings>Pages)';exit 0}; $h=@{Authorization='Bearer '+$t;Accept='application/vnd.github+json';'User-Agent'='hermes'}; $b=@{source=@{branch='main';path='/'}}|ConvertTo-Json; try{Invoke-RestMethod -Method Post -Uri 'https://api.github.com/repos/%GH_USER%/%REPO%/pages' -Headers $h -ContentType 'application/json' -Body $b | Out-Null;Write-Host '  Pages activado!'}catch{Write-Host ('  Pages: '+$_.Exception.Message)}"
 
 echo.
 echo ============================================================
