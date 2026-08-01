@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memecoin Check — Analizador de memecoins</title>
+<meta name="description" content="Pega la direccion de una memecoin y revisa si cumple al menos 8 de 12 puntos del filtro: cap, liquidez, holders, volumen, seguridad del contrato y mas.">
+<meta property="og:title" content="Memecoin Check">
+<meta property="og:description" content="Checklist de 12 puntos para memecoins. Analisis en tu navegador, sin servidores.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <span class="logo"><span class="punto"></span>MEMECOIN<span class="light">CHECK</span></span>
+      <form id="navform" onsubmit="return submitNav(event)">
+        <input type="text" name="dir" id="navdir" placeholder="Pega la direccion del token (0x... o base58)" autocomplete="off" spellcheck="false">
+        <button type="submit">Analizar</button>
+      </form>
+    </div>
+    <div class="nav-hint" id="navhint"></div>
+  </nav>
+
+<main class="wrap">
+
+  <!-- ============ VISTA: inicio ============ -->
+  <section id="view-landing">
+    <div class="hero">
+      <h1>Analizador de memecoins</h1>
+      <p class="sub">Pega la direccion del contrato y revisa si cumple al menos 8 de los 12 puntos del filtro. Todo se analiza en tu navegador, sin servidores.</p>
+    </div>
+
+    <div id="error-box" class="error" hidden></div>
+
+    <div class="card">
+      <form onsubmit="return submitLanding(event)">
+        <input type="text" name="dir" id="dir" placeholder="0x... o base58 de Solana" autocomplete="off" spellcheck="false" autofocus>
+        <button type="submit">Analizar</button>
+      </form>
+      <div class="ejemplos">
+        <span class="lab">Probar:</span>
+        <button data-ejemplo="0x6982508145454Ce325dDbE47a25d4ec3d2311933">PEPE (Ethereum)</button>
+        <button data-ejemplo="DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263">BONK (Solana)</button>
+        <button data-ejemplo="4ix7bp6J5jt6wwqGLP4VhygUajra5BpFLRuthcSWpump">limebob (pump.fun)</button>
+      </div>
+    </div>
+
+    <h2 class="section-label">Los 12 puntos</h2>
+    <div class="grid" id="criterios"></div>
+
+    <p class="foot">Datos: DexScreener, GoPlus Security, CoinGecko (APIs publicas). Los puntos "auto" se calculan solos; los "manual" los confirmas vos en el reporte. No es consejo financiero.</p>
+  </section>
+
+  <!-- ============ VISTA: reporte ============ -->
+  <section id="view-report" hidden>
+    <div id="loading" class="loading" hidden>
+      <span class="spinner"></span> Analizando... suele tardar unos segundos
+    </div>
+
+    <div id="error-box-report" class="error" hidden></div>
+
+    <header id="report-header" hidden>
+      <div>
+        <h1><span id="r-nombre"></span> <span class="badge-chain" id="r-cadena"></span></h1>
+        <div class="addr-row">
+          <code id="r-addr"></code>
+          <button class="btn-copy" onclick="copiarDir()">copiar</button>
+        </div>
+        <div class="links" id="r-links"></div>
+        <div class="mkt">
+          <div><div class="k">Precio</div><div class="v" id="r-precio"></div></div>
+          <div><div class="k">Cap</div><div class="v" id="r-cap"></div></div>
+          <div><div class="k">Vol 24h</div><div class="v" id="r-vol"></div></div>
+          <div><div class="k">Liquidez</div><div class="v" id="r-liq"></div></div>
+          <div><div class="k">Creada</div><div class="v" id="r-creada"></div></div>
+        </div>
+      </div>
+      <div class="score-box">
+        <div class="ring" id="ring">
+          <div class="num" id="score-num">0/12</div>
+          <div class="tot">de 12 puntos</div>
+        </div>
+        <div class="verdict" id="verdict">—</div>
+        <div class="score-note">Mínimo 8/12 para pasar el filtro. Los ítems "REVISAR" los confirmás vos.</div>
+      </div>
+    </header>
+
+    <div class="grid" id="grid"></div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div>Datos: DexScreener · GoPlus · CoinGecko — análisis en tu navegador</div>
+  <div>Heurísticas automáticas. No es consejo financiero.</div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
