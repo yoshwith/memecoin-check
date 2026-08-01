@@ -7,10 +7,9 @@ REM ============================================================
 setlocal
 cd /d "%~dp0"
 
-REM --- usuario de github desde git config o variable ---
-for /f "delims=" %%u in ('git config --global user.name') do set GH_USER=%%u
-if "%GH_USER%"=="" set GH_USER=fleexxo
+REM --- dueno del repo: variable GH_USER (opcional) o default ---
 set REPO=memecoin-check
+if not defined GH_USER set GH_USER=yoshwith
 
 echo.
 echo [1/4] Inicializando repo local...
